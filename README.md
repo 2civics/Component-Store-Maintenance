@@ -9,6 +9,8 @@ A modern, zero-dependency Fluent Design desktop application for Windows 10 and W
 
 ---
 
+<img width="860" height="680" alt="Screenshot 2026-11-27 094115" src="https://github.com/user-attachments/assets/36535990-81e0-4565-99e7-cbe609faf0c5" />
+
 ## Why This Was Made
 
 Windows includes powerful built-in repair and maintenance utilities—**DISM** (Deployment Image Servicing and Management) and **SFC** (System File Checker)—but running them properly usually means opening an elevated Command Prompt, remembering exact flags (`/Online /Cleanup-Image /ScanHealth`, `/RestoreHealth`, `/AnalyzeComponentStore`, `/StartComponentCleanup`), and staring at a static text cursor wondering if the console froze.
