@@ -184,4 +184,4 @@ Ensure your PowerShell Scripts directory is in your `$env:PATH`, or run the scri
 
 ## License
 
-Licensed under the [MIT License](https://opensource.org/licenses/MIT). Copyright (c) 2026 [waresoft](https://github.com/2civics).
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Danny Wareham (`waresoft` / `2civics`).
