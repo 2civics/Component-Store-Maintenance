@@ -4,7 +4,7 @@ A modern, zero-dependency Fluent Design desktop application for Windows 10 and W
 
 [![PowerShell Gallery](https://img.shields.io/powershellgallery/v/Repair-WindowsComponentStore?label=PowerShell%20Gallery&logo=powershell)](https://www.powershellgallery.com/packages/Repair-WindowsComponentStore)
 [![PowerShell Gallery Downloads](https://img.shields.io/powershellgallery/dt/Repair-WindowsComponentStore?label=Downloads)](https://www.powershellgallery.com/packages/Repair-WindowsComponentStore)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%20Windows%2011-0078D4?logo=windows)](https://github.com/2civics/Component-Store-Maintenance)
 
 ---
