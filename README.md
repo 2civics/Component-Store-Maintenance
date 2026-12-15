@@ -1,80 +1,187 @@
-<p align="center">
-  <a href="https://github.com/2civics?tab=repositories">
-    <img src="banner.png" alt="Danny Wareham - 2civics // WareSoft Software" width="100%">
-  </a>
-</p>
+# Component Store Maintenance (`Repair-WindowsComponentStore`)
 
-<p align="center">
-  <a href="https://www.powershellgallery.com/profiles/waresoft">
-    <img src="https://img.shields.io/badge/PowerShell_Gallery-waresoft-0078D4?style=for-the-badge" alt="PowerShell Gallery">
-  </a>
-  <a href="https://x.com/2civicswaresoft">
-    <img src="https://img.shields.io/badge/X_%2F_Twitter-%402civicswaresoft-1DA1F2?style=for-the-badge&logo=x&logoColor=white" alt="X / Twitter">
-  </a>
-  <a href="https://github.com/2civics?tab=repositories">
-    <img src="https://img.shields.io/badge/GitHub-2civics-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repositories">
-  </a>
-</p>
+A modern, zero-dependency Fluent Design desktop application for Windows 10 and Windows 11 that guides you through Windows Component Store (WinSxS) diagnostics, system file verification, and safe component cleanup—without touching a terminal or memorizing command-line switches.
+
+[![PowerShell Gallery](https://img.shields.io/powershellgallery/v/Repair-WindowsComponentStore?label=PowerShell%20Gallery&logo=powershell)](https://www.powershellgallery.com/packages/Repair-WindowsComponentStore)
+[![PowerShell Gallery Downloads](https://img.shields.io/powershellgallery/dt/Repair-WindowsComponentStore?label=Downloads)](https://www.powershellgallery.com/packages/Repair-WindowsComponentStore)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%20Windows%2011-0078D4?logo=windows)](https://github.com/2civics/Component-Store-Maintenance)
 
 ---
 
-### 👨‍💻 About Me
+<img width="860" height="680" alt="Screenshot 2026-11-27 094115" src="https://github.com/user-attachments/assets/36535990-81e0-4565-99e7-cbe609faf0c5" />
 
-I am a veteran developer and automation builder focused on **Windows PowerShell WPF GUI utilities**, system diagnostics, and network tooling.
+## Why This Was Made
 
-* 🛠️ Former founder and developer of **WareSoft Software** (2003–2015), building Windows optimization and system utilities.
-* ⚡ Currently developing and maintaining open-source PowerShell GUI tools and scripts on GitHub under **`2civics`** and on the PowerShell Gallery under **`waresoft`**.
-* ⚙️ Focused on clean, zero-hassle desktop interfaces that wrap complex Windows, registry, and router operations.
+Windows includes powerful built-in repair and maintenance utilities—**DISM** (Deployment Image Servicing and Management) and **SFC** (System File Checker)—but running them properly usually means opening an elevated Command Prompt, remembering exact flags (`/Online /Cleanup-Image /ScanHealth`, `/RestoreHealth`, `/AnalyzeComponentStore`, `/StartComponentCleanup`), and staring at a static text cursor wondering if the console froze.
 
----
-
-### 🚀 PowerShell & Windows Utilities
-
-| Project | Description | Releases & Packages |
-| :--- | :--- | :--- |
-| 📦 **[PSGallery Manager](https://github.com/2civics/PSGallery-Manager)** | Fluent UI PowerShell WPF app for searching, installing, and managing PowerShell Gallery packages. | [![Release](https://img.shields.io/github/v/release/2civics/PSGallery-Manager?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/PSGallery-Manager/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/PSGallery-Manager?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/PSGallery-Manager) |
-| 🛠️ **[Windows Fix Studio](https://github.com/2civics/Windows-Fix-Studio)** | Windows Diagnostic and Repair Studio compiling essential OS repair tools into one interface. | [![Release](https://img.shields.io/github/v/release/2civics/Windows-Fix-Studio?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Windows-Fix-Studio/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/WindowsFixStudio?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/WindowsFixStudio) |
-| 🛡️ **[Security Audit & System Repair Studio](https://github.com/2civics/Security-Audit-System-Repair-Studio)** | System security auditing, component inspection, and automated Windows repair toolkit. | [![Release](https://img.shields.io/github/v/release/2civics/Security-Audit-System-Repair-Studio?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Security-Audit-System-Repair-Studio/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/Invoke-Win11SecurityAuditAndRepair?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/Invoke-Win11SecurityAuditAndRepair) |
-| 🔗 **[Shortcut Studio](https://github.com/2civics/Shortcut-Studio)** | Desktop shortcut creation, inspection, repair, and management utility with a docked GUI layout. | [![Release](https://img.shields.io/github/v/release/2civics/Shortcut-Studio?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Shortcut-Studio/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/Shortcut-Studio?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/Shortcut-Studio) |
-| 🖥️ **[PowerShell Desktop Shortcut Creator](https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator)** | Standalone WPF utility for generating custom PowerShell 5.1/7.x desktop shortcuts with icon picking and hidden window support. | [![Release](https://img.shields.io/github/v/release/2civics/PowerShell-Desktop-Shortcut-Creator?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/create_desktop_shortcut?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/create_desktop_shortcut) |
-| 📡 **[ReleasePulse](https://github.com/2civics/ReleasePulse)** | Release tracking, asset monitoring, and version status dashboard for GitHub and PSGallery. | [![Release](https://img.shields.io/github/v/release/2civics/ReleasePulse?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/ReleasePulse/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/ReleasePulse?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/ReleasePulse) |
-| 🩺 **[System Health Check](https://github.com/2civics/System-Health-Check)** | Windows WPF diagnostic health check utility capturing critical OS, hardware, and stability metrics. | [![Release](https://img.shields.io/github/v/release/2civics/System-Health-Check?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/System-Health-Check/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/SystemHealthCheck?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/SystemHealthCheck) |
-| ⚙️ **[Component Store Maintenance](https://github.com/2civics/Component-Store-Maintenance)** | One-click DISM, SFC, and WinSxS Component Store corruption repair and cleanup GUI. | [![Release](https://img.shields.io/github/v/release/2civics/Component-Store-Maintenance?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Component-Store-Maintenance/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/Repair-WindowsComponentStore?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/Repair-WindowsComponentStore) |
-| 🧹 **[Organize Downloads](https://github.com/2civics/Organize-Downloads)** | Automated, rule-based Downloads folder sorting and cleanup utility. | [![Release](https://img.shields.io/github/v/release/2civics/Organize-Downloads?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Organize-Downloads/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/organize_downloads?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/organize_downloads) |
+**Component Store Maintenance** replaces that friction with an approachable, native-feeling Windows interface:
+* **No commands to memorize:** Launch the app and click **Start Maintenance**. Everything runs in the proper sequence automatically.
+* **Smart, conditional execution:** Instead of blindly running heavy repair or cleanup routines when your PC doesn't need them, it inspects your system first and only triggers `/RestoreHealth` or `/StartComponentCleanup` if corruption or reclaimable packages are actually found.
+* **Clear visual feedback:** Real-time step cards, progress bars, elapsed timers, and an expandable live command output drawer show exactly what Windows is doing at every stage.
 
 ---
 
-### 🌐 Network & Router Tools
+## Features
 
-| Project | Description | Releases & Packages |
-| :--- | :--- | :--- |
-| 📊 **[Router DNS Dashboard](https://github.com/2civics/Router-DNS-Dashboard)** | SSH-based router dashboard monitoring DNS caching, upstream lookups, WireGuard VPN, and firewall rules. | [![Release](https://img.shields.io/github/v/release/2civics/Router-DNS-Dashboard?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Router-DNS-Dashboard/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/Router_DNSDashboard?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/Router_DNSDashboard) |
-| 🔍 **[AsusNatView](https://github.com/2civics/AsusNatView)** | Lightweight, read-only Windows WPF GUI for inspecting live NAT connections on ASUS routers. | [![Release](https://img.shields.io/github/v/release/2civics/AsusNatView?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/AsusNatView/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/AsusNatView?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/AsusNatView) |
-| 🐕 **[Asus DNS Watchdog](https://github.com/2civics/Asus-DNS-Watchdog)** | Dark-mode Windows WPF GUI to audit, deploy, and self-heal a Port 53 DNS redirect watchdog on ASUS routers. | [![Release](https://img.shields.io/github/v/release/2civics/Asus-DNS-Watchdog?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/Asus-DNS-Watchdog/releases/latest) [![PSGallery](https://img.shields.io/powershellgallery/v/Asus_DNS_Watchdog?style=flat-square&label=PSGallery&color=5391FE)](https://www.powershellgallery.com/packages/Asus_DNS_Watchdog) |
-
----
-
-### 💾 WareSoft Software Archive
-
-| Project | Description | Releases & Archive |
-| :--- | :--- | :--- |
-| 🏛️ **[WareSoft Software Archive](https://github.com/2civics/WareSoft-Software-Archive)** | Original digitally-signed releases from WareSoft Software (2003–2015), including *XP Smoker Pro*, *7 Smoker Pro*, *Registry Smoker*, *XP TCP/IP Repair*, *Bad Shortcut Killer*, *RefreshPC*, and *WareSoft Sudoku*. | [![Release](https://img.shields.io/github/v/release/2civics/WareSoft-Software-Archive?style=flat-square&logo=github&label=Release&color=0078D4)](https://github.com/2civics/WareSoft-Software-Archive/releases/latest) [![Installers](https://img.shields.io/badge/Archive-10_Signed_Installers-2ea44f?style=flat-square)](https://github.com/2civics/WareSoft-Software-Archive) |
+* **Guided 3-Stage Maintenance Pipeline:**
+  1. **Component Store Health (DISM):** Runs `dism.exe /ScanHealth` first, automatically transitioning to `/RestoreHealth` only if component store corruption is detected.
+  2. **System File Checker (SFC):** Runs `sfc.exe /scannow` to verify and repair protected Windows system files.
+  3. **Component Store Cleanup (DISM):** Runs `dism.exe /AnalyzeComponentStore` and executes `/StartComponentCleanup` only when Windows reports that cleanup is recommended.
+* **Native Windows 10 & 11 Fluent Design:** Built in pure WPF with Windows 11 Mica backdrop support, live Windows accent color matching, and an **Auto / Light / Dark** theme switcher.
+* **Automatic Elevation & STA Handling:** Automatically requests Administrator privileges via UAC and safely spawns an STA thread if launched from an MTA host.
+* **Live Command Output & Log Export:** Expand the output drawer anytime to inspect raw DISM/SFC output, copy it to your clipboard, or save a timestamped `.log` file.
+* **Smart Restart Prompt:** Alerts you with a one-click **Restart PC** button only when repairs were actually applied.
+* **Zero External Dependencies:** Single self-contained `.ps1` file compatible with both **Windows PowerShell 5.1** and **PowerShell 7.x**.
 
 ---
 
-### 🛠️ Tech Stack
+## Installation
 
-<p align="left">
-  <a href="https://github.com/2civics?tab=repositories">
-    <img src="https://img.shields.io/badge/PowerShell_5.1_%26_7.x-5391FE?style=for-the-badge" alt="PowerShell">
-  </a>
-  <a href="https://github.com/2civics?tab=repositories">
-    <img src="https://img.shields.io/badge/Windows_10_%26_11_WPF-0078D4?style=for-the-badge" alt="Windows WPF">
-  </a>
-  <a href="https://github.com/2civics?tab=repositories">
-    <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
-  </a>
-  <a href="https://github.com/2civics?tab=repositories">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-  </a>
-</p>
+### Option 1: Install from PowerShell Gallery (Recommended)
+
+Open PowerShell and run:
+
+```powershell
+Install-Script -Name Repair-WindowsComponentStore -Force
+```
+
+Once installed, you can launch it from any PowerShell prompt by running:
+
+```powershell
+Repair-WindowsComponentStore.ps1
+```
+
+To open the window and begin maintenance immediately without clicking **Start Maintenance**, pass `-AutoStart`:
+
+```powershell
+Repair-WindowsComponentStore.ps1 -AutoStart
+```
+
+### Option 2: Download from GitHub
+
+1. Download `Repair-WindowsComponentStore.ps1` from the [GitHub repository](https://github.com/2civics/Component-Store-Maintenance).
+2. Save it to a permanent folder (for example, `C:\Scripts\Repair-WindowsComponentStore.ps1`).
+3. Right-click the file and select **Run with PowerShell**, or run it from a PowerShell terminal:
+
+```powershell
+.\Repair-WindowsComponentStore.ps1
+```
+
+---
+
+## Creating a Desktop Shortcut
+
+Because PowerShell scripts open in Notepad by default when double-clicked, creating a desktop shortcut makes launching **Component Store Maintenance** feel like any other Windows app.
+
+### Option 1: Use PowerShell Desktop Shortcut Creator (GUI)
+
+For the easiest setup with automatic icon extraction and execution policy handling, use **[PowerShell Desktop Shortcut Creator](https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator)**:
+
+1. Download or install **[PowerShell Desktop Shortcut Creator](https://github.com/2civics/PowerShell-Desktop-Shortcut-Creator)**.
+2. Browse to `Repair-WindowsComponentStore.ps1` (if installed via PowerShell Gallery, it is typically located in `C:\Program Files\WindowsPowerShell\Scripts\` or `C:\Program Files\PowerShell\Scripts\`).
+3. Optionally add `-AutoStart` in the arguments field if you want double-clicking the shortcut to start scanning immediately.
+4. Click **Create Shortcut**.
+
+### Option 2: Create a Shortcut via PowerShell
+
+Run the following snippet in PowerShell to locate `Repair-WindowsComponentStore.ps1` and create a clean desktop shortcut (without a flashing console window):
+
+```powershell
+$ScriptPath = (Get-Command Repair-WindowsComponentStore.ps1 -ErrorAction SilentlyContinue).Source
+if (-not $ScriptPath) {
+    $ScriptPath = "C:\Scripts\Repair-WindowsComponentStore.ps1" # Update if saved manually elsewhere
+}
+
+$PsExe = if (Get-Command pwsh.exe -ErrorAction SilentlyContinue) {
+    (Get-Command pwsh.exe).Source
+} else {
+    "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe"
+}
+
+$DesktopPath = [Environment]::GetFolderPath("Desktop")
+$ShortcutPath = Join-Path $DesktopPath "Component Store Maintenance.lnk"
+
+$WshShell = New-Object -ComObject WScript.Shell
+$Shortcut = $WshShell.CreateShortcut($ShortcutPath)
+$Shortcut.TargetPath = $PsExe
+# Add -AutoStart after `"$ScriptPath`" if you want maintenance to start immediately on launch
+$Shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$ScriptPath`""
+$Shortcut.WorkingDirectory = Split-Path $ScriptPath -Parent
+$Shortcut.Description = "Scan, repair, and clean up the Windows Component Store (WinSxS)"
+$Shortcut.IconLocation = "$env:WINDIR\System32\imageres.dll,102"
+$Shortcut.Save()
+```
+
+---
+
+## Tips & Best Practices
+
+* **DISM Progress Jumps Are Normal:** During `/RestoreHealth` and `/StartComponentCleanup`, Windows DISM commonly pauses at **20%** or **70%** for a couple of minutes before jumping straight to **100%**. The app is still working—watch the elapsed timer in the top-right card to confirm activity.
+* **Keep Your Internet Connection Active:** If Step 1 detects component store corruption, `DISM /RestoreHealth` downloads clean replacement files from Windows Update by default.
+* **Reboot When Prompted:** If DISM or SFC repairs damaged system files, Windows stages pending file replacements that finish applying on the next reboot. Use the **Restart PC** button in the bottom bar when prompted.
+* **One-Click Routine Maintenance:** Add `-AutoStart` to your desktop shortcut arguments if you want a single double-click to launch, scan, repair, and clean up automatically.
+
+---
+
+## Troubleshooting
+
+### Script Fails to Launch or Closes Immediately
+If a startup error occurs before the WPF window renders, the script displays an error dialog and writes a full stack trace to:
+```text
+%TEMP%\WinSxS-Maintenance-Error.log
+```
+Check that file for exact details if the window fails to open.
+
+### Execution Policy Blocks the Script
+If running `Repair-WindowsComponentStore.ps1` directly in PowerShell is blocked by your system's execution policy, allow locally installed and signed scripts for your user account:
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+### `DISM /RestoreHealth` Fails with Error `0x800f081f` (Source Files Not Found)
+This happens when Windows Update cannot supply the repair files (for example, when offline, behind a strict WSUS policy, or on a mismatched build).
+1. Ensure you have an active internet connection and Windows Update is not paused or blocked.
+2. Alternatively, mount a matching Windows 10/11 ISO and run DISM manually pointing to its `sources\install.wim` or `install.esd` file, then re-run **Component Store Maintenance**.
+
+### SFC Reports *"Unable to fix some of them"*
+If Step 2 completes with a **Partial** warning:
+1. Restart your computer so any repairs made by Step 1 (`DISM /RestoreHealth`) finish committing.
+2. Run **Component Store Maintenance** a second time—SFC can often repair remaining files once DISM has restored the underlying component store cache.
+3. If the warning persists, inspect `C:\Windows\Logs\CBS\CBS.log` for `[SR] Cannot repair member file` entries.
+
+### `Repair-WindowsComponentStore.ps1` Is Not Recognized After `Install-Script`
+Ensure your PowerShell Scripts directory is in your `$env:PATH`, or run the script using its full path:
+* **PowerShell 7:** `$env:ProgramFiles\PowerShell\Scripts\Repair-WindowsComponentStore.ps1` * **Windows PowerShell 5.1:** `$env:ProgramFiles\WindowsPowerShell\Scripts\Repair-WindowsComponentStore.ps1`
+
+---
+
+## Changelog
+
+### v2.0.4
+* Added explicit 100% completion snap and a 1.5-second cancellable transition state between `ScanHealth` -> `RestoreHealth` (Step 1a -> 1b) and `AnalyzeComponentStore` -> `StartComponentCleanup` (Step 3a -> 3b).
+* Updated Hero and Step Card titles/badges to clearly indicate when analysis/scanning has finished and repair/cleanup is beginning.
+
+### v2.0.3
+* Fixed `Set-BrushResource` by updating existing XAML `SolidColorBrush.Color` in-place to prevent PowerShell `PSObject` wrapping inside `ResourceDictionary`.
+
+### v2.0.2
+* Fixed WPF `XamlReader.Parse` `ControlTemplate` storyboard targeting on `RenderTransform` (which caused a silent crash on launch).
+* Added startup error dialog and `%TEMP%\WinSxS-Maintenance-Error.log` fallback so errors never fail silently.
+* Removed unused `System.Drawing` and `System.Windows.Forms` assembly loads.
+
+### v2.0.1
+* Replaced non-ASCII characters in strings with pure ASCII so PowerShell 5.1 parses cleanly even when saved as UTF-8 without BOM.
+* Switched live Windows theme/accent change detection to an `HwndSource` message hook on the UI thread.
+
+### v2.0.0
+* Upgraded to a zero-dependency Fluent Design WPF application matching Windows 10/11 native styling.
+
+### v1.0.0
+* Initial console release.
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Danny Wareham (`waresoft` / `2civics`).
