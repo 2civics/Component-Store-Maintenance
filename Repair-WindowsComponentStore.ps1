@@ -1,6 +1,6 @@
 <#PSScriptInfo
 
-.VERSION 2.0.4
+.VERSION 2.0.5
 
 .GUID 7ffca9c9-f000-46dd-aa17-ec623e3a09ee
 
@@ -8,7 +8,7 @@
 
 .COMPANYNAME waresoft
 
-.COPYRIGHT (c) 2026 waresoft. All rights reserved.
+.COPYRIGHT Licensed under the MIT License — Copyright (c) 2026 Danny Wareham (waresoft / 2civics)
 
 .TAGS PowerShell Windows Windows10 Windows11 SysAdmin Maintenance DISM SFC WinSxS SystemRepair Troubleshooting Automation FluentUI WPF
 
@@ -17,6 +17,9 @@
 .PROJECTURI https://github.com/2civics/Component-Store-Maintenance
 
 .RELEASENOTES
+v2.0.5:
+- Fixed overlapping Minimize, Maximize, and Close buttons on Windows 11 by removing the WS_SYSMENU window style so DWM does not draw native caption buttons behind the custom Fluent title bar controls while Mica is active.
+
 v2.0.4:
 - Added explicit 100% completion snap and 1.5s cancellable transition state between ScanHealth -> RestoreHealth (Step 1a -> 1b) and AnalyzeComponentStore -> StartComponentCleanup (Step 3a -> 3b).
 - Updated Hero and Step Card titles/badges to clearly indicate when analysis/scanning has finished and repair/cleanup is beginning.
@@ -47,6 +50,9 @@ v1.0.0:
 
 .DESCRIPTION
     A modern desktop interface for Windows 10 and 11's built-in system repair tools (DISM and SFC). With one click and zero terminal typing, it scans the Windows Component Store and core system files for corruption, repairs damage only when found, and safely cleans up superseded update files with live progress bars, Dark/Light themes, and log export.
+
+
+
 
 
 
@@ -141,6 +147,23 @@ namespace FluentWinSxS
 
         [DllImport("dwmapi.dll", PreserveSig = true)]
         public static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS pMarInset);
+
+        public const int GWL_STYLE = -16;
+        public const int WS_SYSMENU = 0x00080000;
+        public const uint SWP_NOSIZE = 0x0001;
+        public const uint SWP_NOMOVE = 0x0002;
+        public const uint SWP_NOZORDER = 0x0004;
+        public const uint SWP_FRAMECHANGED = 0x0020;
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
     }
 
     public sealed class ProcessOutputItem
@@ -1368,6 +1391,12 @@ namespace FluentWinSxS
 
             $helper = New-Object System.Windows.Interop.WindowInteropHelper($Window)
             $hwnd = $helper.Handle
+            if ($hwnd -ne [IntPtr]::Zero) {
+                $style = [FluentWinSxS.NativeMethods]::GetWindowLong($hwnd, [FluentWinSxS.NativeMethods]::GWL_STYLE)
+                $null = [FluentWinSxS.NativeMethods]::SetWindowLong($hwnd, [FluentWinSxS.NativeMethods]::GWL_STYLE, ($style -band (-bnot [FluentWinSxS.NativeMethods]::WS_SYSMENU)))
+                $swpFlags = [FluentWinSxS.NativeMethods]::SWP_NOMOVE -bor [FluentWinSxS.NativeMethods]::SWP_NOSIZE -bor [FluentWinSxS.NativeMethods]::SWP_NOZORDER -bor [FluentWinSxS.NativeMethods]::SWP_FRAMECHANGED
+                $null = [FluentWinSxS.NativeMethods]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, 0, 0, $swpFlags)
+            }
             if ($hwnd -eq [IntPtr]::Zero) { return }
 
             $darkVal = if ($UseDark) { 1 } else { 0 }
@@ -1503,6 +1532,12 @@ namespace FluentWinSxS
         function Initialize-WindowBackdrop {
             $helper = New-Object System.Windows.Interop.WindowInteropHelper($Window)
             $hwnd = $helper.Handle
+            if ($hwnd -ne [IntPtr]::Zero) {
+                $style = [FluentWinSxS.NativeMethods]::GetWindowLong($hwnd, [FluentWinSxS.NativeMethods]::GWL_STYLE)
+                $null = [FluentWinSxS.NativeMethods]::SetWindowLong($hwnd, [FluentWinSxS.NativeMethods]::GWL_STYLE, ($style -band (-bnot [FluentWinSxS.NativeMethods]::WS_SYSMENU)))
+                $swpFlags = [FluentWinSxS.NativeMethods]::SWP_NOMOVE -bor [FluentWinSxS.NativeMethods]::SWP_NOSIZE -bor [FluentWinSxS.NativeMethods]::SWP_NOZORDER -bor [FluentWinSxS.NativeMethods]::SWP_FRAMECHANGED
+                $null = [FluentWinSxS.NativeMethods]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, 0, 0, $swpFlags)
+            }
             $hwndSource = [System.Windows.Interop.HwndSource]::FromHwnd($hwnd)
             $transEnabled = Get-WindowsTransparencyEnabled
 

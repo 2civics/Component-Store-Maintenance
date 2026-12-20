@@ -9,7 +9,7 @@ A modern, zero-dependency Fluent Design desktop application for Windows 10 and W
 
 ---
 
-<img width="860" height="680" alt="Screenshot 2026-11-27 094115" src="https://github.com/user-attachments/assets/36535990-81e0-4565-99e7-cbe609faf0c5" />
+<img width="860" height="680" alt="Screenshot 2026-12-20 042422" src="https://github.com/user-attachments/assets/b208804c-a523-4284-897b-d22a0d4e429a" />
 
 ## Why This Was Made
 
@@ -111,7 +111,16 @@ $Shortcut.WorkingDirectory = Split-Path $ScriptPath -Parent
 $Shortcut.Description = "Scan, repair, and clean up the Windows Component Store (WinSxS)"
 $Shortcut.IconLocation = "$env:WINDIR\System32\imageres.dll,102"
 $Shortcut.Save()
+
 ```
+
+### Option 3: Windows Installer & Executable
+
+Download the latest Windows installer (`*-Setup-*.exe`) from the **[Latest Release](https://github.com/2civics/Component-Store-Maintenance/releases/latest/)** page.
+
+* **Native `.exe` launcher:** Installs a Windows executable with Start Menu (and optional Desktop) shortcuts—no manual script launch needed.
+* **PowerShell 7.x requirement:** Compiled launcher builds require **PowerShell 7.x**. If it isn't installed yet, the installer can prompt to install it via `winget` or the official PowerShell GitHub release.
+* **Open-source transparency:** Keeps the `.ps1` source script (along with `LICENSE` and `README.md`) in the install folder (`%LOCALAPPDATA%\Programs\<AppName>`) so you can inspect or run it directly anytime.
 
 ---
 
@@ -157,6 +166,12 @@ Ensure your PowerShell Scripts directory is in your `$env:PATH`, or run the scri
 ---
 
 ## Changelog
+
+## v2.0.5
+
+### Bug Fixes
+- **Fixed overlapping window buttons:** Resolved a visual glitch on Windows 11 where the default Windows Minimize, Maximize, and Close buttons bled through behind the app's custom title bar buttons when Mica transparency was active.
+- **Preserved native window behavior:** Kept Windows 11 Mica styling, rounded corners, window snapping, and drag-to-resize borders working properly while hiding the duplicate system buttons.
 
 ### v2.0.4
 * Added explicit 100% completion snap and a 1.5-second cancellable transition state between `ScanHealth` -> `RestoreHealth` (Step 1a -> 1b) and `AnalyzeComponentStore` -> `StartComponentCleanup` (Step 3a -> 3b).
