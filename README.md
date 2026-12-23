@@ -167,7 +167,7 @@ Ensure your PowerShell Scripts directory is in your `$env:PATH`, or run the scri
 
 ## Changelog
 
-## v2.0.6
+## v2.0.7
 
 - **Code signing:** Now signed with Microsoft Azure Artifact Signing (Authenticode).
 - **No functional changes:** Same code and behavior as the previous version—this patch bump is strictly to ship the signed release.
